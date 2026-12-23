@@ -98,7 +98,7 @@ public final class ShadowTotems {
     private static String shadowOwner(ItemStack s) {
         if (s.isEmpty() || !s.is(Items.TOTEM_OF_UNDYING)) return null;
         CustomData d = s.get(DataComponents.CUSTOM_DATA);
-        if (d == null || !d.contains(KEY)) return null;
+        if (d == null) return null;
         return d.copyTag().getString(KEY).orElse(null);
     }
 
