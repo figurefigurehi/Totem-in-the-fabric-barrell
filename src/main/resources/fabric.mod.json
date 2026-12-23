@@ -6,7 +6,7 @@
   "description": "Put a totem in a barrel to leave a shadow totem behind. When you pop a totem, your shadows vanish. Server-side only.",
   "authors": [],
   "license": "MIT",
-  "environment": "server",
+  "environment": "*",
   "entrypoints": {
     "main": [
       "me.shadowtotem.ShadowTotemMod"
