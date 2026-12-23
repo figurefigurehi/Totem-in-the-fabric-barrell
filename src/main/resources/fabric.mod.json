@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "shadowtotem",
+  "version": "${version}",
+  "name": "Shadow Totem",
+  "description": "Put a totem in a barrel to leave a shadow totem behind. When you pop a totem, your shadows vanish. Server-side only.",
+  "authors": [],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "me.shadowtotem.ShadowTotemMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
