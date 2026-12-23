@@ -136,6 +136,14 @@ public final class ShadowTotems {
     private static final Map<UUID, Watch> watches = new HashMap<>();
 
     static void tick(MinecraftServer server) {
+        try {
+            tickInner(server);
+        } catch (Exception ex) {
+            if (server.getTickCount() % 100 == 0) ShadowTotemMod.LOGGER.error("Shadow Totem tick failed", ex);
+        }
+    }
+
+    private static void tickInner(MinecraftServer server) {
         int t = server.getTickCount();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             checkPop(server, p);
@@ -194,6 +202,8 @@ public final class ShadowTotems {
         } else {
             barrel.setItem(slot, makeShadow(p.getUUID()));
             register(owner, barrel);
+            bar(p, "Shadow totem created.");
+            ShadowTotemMod.LOGGER.info("Shadow totem created for {}", p.getName().getString());
         }
 
         if (menu.getCarried().isEmpty()) menu.setCarried(real);
@@ -245,6 +255,7 @@ public final class ShadowTotems {
         List<Spot> spots = data.spots.remove(owner);
         if (spots == null) return;
         dirty = true;
+        int removed = 0;
         for (Spot s : spots) {
             ServerLevel level = findLevel(server, s.dim);
             if (level == null) continue;
@@ -252,9 +263,15 @@ public final class ShadowTotems {
             level.getChunkAt(pos); // make sure the barrel's chunk is loaded
             if (level.getBlockEntity(pos) instanceof BarrelBlockEntity barrel) {
                 for (int i = 0; i < barrel.getContainerSize(); i++) {
-                    if (owner.equals(shadowOwner(barrel.getItem(i)))) barrel.setItem(i, ItemStack.EMPTY);
+                    if (owner.equals(shadowOwner(barrel.getItem(i)))) {
+                        barrel.setItem(i, ItemStack.EMPTY);
+                        removed++;
+                    }
                 }
             }
         }
+        ServerPlayer who = server.getPlayerList().getPlayer(UUID.fromString(owner));
+        if (who != null) bar(who, "Totem popped: " + removed + " shadow totem(s) vanished.");
+        ShadowTotemMod.LOGGER.info("Totem pop: removed {} shadow totem(s)", removed);
     }
 }
